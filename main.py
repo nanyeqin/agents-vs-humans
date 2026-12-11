@@ -7,15 +7,17 @@ import os
 
 SENTENCE = (
     "By the end of 2027, AI agents will ship better everyday apps than "
-    "humans, because they test a thousand variations overnight while a "
-    "human team is still arguing over the first one."
+    "humans, because they ship, measure, and rewrite a thousand variations "
+    "overnight while a human team is still debating its first mockup."
 )
 
 
 def main():
+    sentence = " ".join(SENTENCE.split())
+    assert "\n" not in sentence
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(sentence)
 
 
 if __name__ == "__main__":
